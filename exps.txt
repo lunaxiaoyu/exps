@@ -1,0 +1,878 @@
+exp-3
+from flask import Flask, request
+
+app = Flask(__name__)
+
+students = []
+
+@app.route('/')
+def home():
+    return "Monolithic App"
+
+@app.route('/students', methods=['GET'])
+def view():
+    return str(students)
+
+@app.route('/students', methods=['POST'])
+def add():
+    students.append(request.json)
+    return "Student Added"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+pip install flask
+python app.py
+
+http://localhost:5000
+
+curl -X POST http://localhost:5000/students -H "Content-Type: application/json" -d "{\"name\":\"Mercy\"}"
+
+http://localhost:5000/students
+
+
+
+
+
+
+
+
+exp-4
+Step 1: Open Your Project Folder
+
+Use your Flask app folder (Exp-2 project is perfect)
+
+Contains:
+
+app.py
+requirements.txt
+Dockerfile
+
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello from Dockerized Flask!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+
+
+
+flask
+
+
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python","app.py"]
+
+
+🔹 Step 2: Create GitHub Repository
+
+Go to GitHub → New Repository
+
+Example:
+
+devops-ci
+
+Push your project files there.
+
+🔹 Step 3: Add Docker Hub Secrets
+
+Go to:
+
+GitHub Repo → Settings → Secrets and variables → Actions
+
+Create:
+
+Secret 1
+DOCKER_USERNAME
+
+Your Docker Hub username
+
+Secret 2
+DOCKER_PASSWORD
+
+Your Docker Hub password / token
+
+🔹 Step 4: Create Workflow Folder
+
+Inside project:
+
+.github/workflows/
+
+Create file: Step 1: Open Your Project Folder
+
+Use your Flask app folder (Exp-2 project is perfect)
+
+Contains:
+
+app.py
+requirements.txt
+Dockerfile
+🔹 Step 2: Create GitHub Repository
+
+Go to GitHub → New Repository
+
+Example:
+
+devops-ci
+
+Push your project files there.
+
+🔹 Step 3: Add Docker Hub Secrets
+
+Go to:
+
+GitHub Repo → Settings → Secrets and variables → Actions
+
+Create:
+
+Secret 1
+DOCKER_USERNAME
+
+Your Docker Hub username
+
+Secret 2
+DOCKER_PASSWORD
+
+Your Docker Hub password / token
+
+🔹 Step 4: Create Workflow Folder
+
+Inside project:
+
+.github/workflows/
+
+Create file:
+
+docker-publish.yml
+
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build Image
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/python-app:latest .
+
+      - name: Push Image
+        run: docker push ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+
+
+git add .
+git commit -m "Added CI pipeline"
+git push
+
+
+
+
+
+exp-5
+
+
+# ✅ Experiment 5 – Jenkins Pipeline for Dockerized Application (Simple Steps)
+
+## 🎯 Aim:
+
+To configure a **Jenkins pipeline** for automated build and deployment of a Dockerized application.
+
+---
+
+# 🧠 What is Jenkins?
+
+Jenkins is an automation tool used for:
+
+✅ Continuous Integration (CI)
+✅ Continuous Deployment (CD)
+
+It automatically builds, tests, and deploys projects.
+
+---
+
+# 📍Where to Do This?
+
+Use:
+
+* Docker Desktop installed
+* Browser
+* Jenkins running in Docker
+
+---
+
+# 🔹 Step 1: Run Jenkins Container
+
+Open Terminal:
+
+```bash id="t4p9w8"
+docker run -d -p 8080:8080 -p 50000:50000 --name jenkins jenkins/jenkins:lts
+```
+
+---
+
+# 🔹 Step 2: Check Running Container
+
+```bash id="a9q2m7"
+docker ps
+```
+
+You should see Jenkins container running.
+
+---
+
+# 🔹 Step 3: Open Jenkins in Browser
+
+```text id="e0l4r1"
+http://localhost:8080
+```
+
+---
+
+# 🔹 Step 4: Get Initial Admin Password
+
+Run:
+
+```bash id="h6v7t0"
+docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+Copy password and paste in browser.
+
+---
+
+# 🔹 Step 5: Install Suggested Plugins
+
+On browser:
+
+✅ Click **Install Suggested Plugins**
+
+Wait until installation completes.
+
+---
+
+# 🔹 Step 6: Create Admin User
+
+Enter username/password.
+
+---
+
+# 🔹 Step 7: Create New Pipeline Job
+
+Go to:
+
+```text id="r8u0s6"
+New Item → Enter Name → Pipeline → OK
+```
+
+Example name:
+
+```text id="m2n8z5"
+devops-pipeline
+```
+
+---
+
+# 🔹 Step 8: Paste Pipeline Script
+
+In Pipeline section:
+
+```groovy id="q7y4f1"
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Project...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Project...'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Project...'
+            }
+        }
+    }
+}
+```
+
+Click **Save**
+
+---
+
+# 🔹 Step 9: Build Project
+
+Click:
+
+```text id="v3x9n1"
+Build Now
+```
+
+---
+
+# 🔹 Step 10: Check Console Output
+
+Click build number → Console Output
+
+## Expected Output:
+
+```text id="b5r2w8"
+Building Project...
+Testing Project...
+Deploying Project...
+Finished: SUCCESS
+```
+
+---
+
+# ✅ Final Output
+
+✔ Jenkins installed
+✔ Pipeline created
+✔ Build successful
+✔ Stages executed
+
+---
+
+# 📄 Result
+
+Thus, Jenkins pipeline was created and executed successfully.
+
+---
+
+# 💀 What to Memorize
+
+Only these:
+
+```bash id="k7w5p2"
+docker run -d -p 8080:8080 --name jenkins jenkins/jenkins:lts
+docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+And:
+
+```text id="n9u1q7"
+Build → Test → Deploy
+```
+
+---
+
+# 🎤 Viva Questions
+
+## What is Jenkins?
+
+Open-source automation server for CI/CD.
+
+## What is Pipeline?
+
+Series of automated stages.
+
+## What is agent any?
+
+Run pipeline on any available node.
+
+## What is stage?
+
+Logical step like build/test/deploy.
+
+---
+
+# 😭 Honest Lab Tip
+
+If Jenkins setup too heavy in lab, many faculties only ask:
+
+* What is Jenkins?
+* Show pipeline script
+* Explain stages
+
+So don’t panic.
+
+---
+
+# ⚡ Ultra Short Memory Trick
+
+```text id="c1m4r8"
+Run Jenkins → Open localhost:8080 → Create Pipeline → Build Now
+```
+
+---
+
+Say **next exp-6** and we summon Kubernetes 😈
+
+
+
+
+exp-6
+# ✅ Experiment 6 – Kubernetes Basic Commands (Simple Steps)
+
+## 🎯 Aim:
+
+To create, scale, expose, and delete an application using **Kubernetes (kubectl commands)**.
+
+---
+
+# 🧠 What is Kubernetes?
+
+Kubernetes is a container orchestration tool used to:
+
+✅ Deploy containers
+✅ Scale applications
+✅ Manage containers automatically
+
+---
+
+# 📍Where to Do This?
+
+Use:
+
+* Terminal / Command Prompt
+* Docker Desktop with Kubernetes enabled
+  **or**
+* Minikube installed
+
+---
+
+# 🔹 Step 1: Check Kubernetes Running
+
+```bash id="k4p1s8"
+kubectl version
+```
+
+If working, version details will appear.
+
+---
+
+# 🔹 Step 2: Create Deployment
+
+```bash id="v9m3d2"
+kubectl create deployment myapp --image=nginx
+```
+
+## Meaning:
+
+Creates deployment named `myapp` using nginx image.
+
+---
+
+# 🔹 Step 3: View Deployments
+
+```bash id="q2n6x4"
+kubectl get deployments
+```
+
+## Expected Output:
+
+```text id="f7z1c5"
+NAME    READY   UP-TO-DATE   AVAILABLE
+myapp   1/1     1            1
+```
+
+---
+
+# 🔹 Step 4: View Pods
+
+```bash id="s8b4j0"
+kubectl get pods
+```
+
+## Expected Output:
+
+```text id="y5h2r7"
+myapp-xxxxx-running
+```
+
+---
+
+# 🔹 Step 5: Scale Deployment
+
+```bash id="d6u8m9"
+kubectl scale deployment myapp --replicas=3
+```
+
+---
+
+# 🔹 Step 6: Check Pods Again
+
+```bash id="t1p5q3"
+kubectl get pods
+```
+
+## Expected Output:
+
+3 running pods visible.
+
+---
+
+# 🔹 Step 7: Expose Service
+
+```bash id="w4n7e1"
+kubectl expose deployment myapp --port=80 --type=NodePort
+```
+
+---
+
+# 🔹 Step 8: View Services
+
+```bash id="r9c2v6"
+kubectl get services
+```
+
+## Expected Output:
+
+```text id="m8l0x4"
+myapp   NodePort   ...
+```
+
+---
+
+# 🔹 Step 9: Delete Service
+
+```bash id="g3z7k2"
+kubectl delete service myapp
+```
+
+---
+
+# 🔹 Step 10: Delete Deployment
+
+```bash id="u5d9n1"
+kubectl delete deployment myapp
+```
+
+---
+
+# ✅ Final Output
+
+✔ Deployment created
+✔ Pods running
+✔ Scaled to 3 replicas
+✔ Service exposed
+✔ Resources deleted
+
+---
+
+# 📄 Result
+
+Thus, Kubernetes deployment, scaling, service exposure, and deletion were performed successfully.
+
+---
+
+# 💀 What to Memorize
+
+```bash id="h7q4s9"
+kubectl create deployment myapp --image=nginx
+kubectl get pods
+kubectl scale deployment myapp --replicas=3
+kubectl expose deployment myapp --port=80 --type=NodePort
+kubectl delete deployment myapp
+```
+
+---
+
+# 🎤 Viva Questions
+
+## What is Pod?
+
+Smallest deployable unit in Kubernetes.
+
+## What is Deployment?
+
+Manages pods and replicas.
+
+## What is Replica?
+
+Extra copy of pod for scaling.
+
+## What is Service?
+
+Used to expose application.
+
+---
+
+# 😭 Honest Lab Tip
+
+If Kubernetes not installed in lab, examiner may ask only commands + theory.
+
+Just writing commands can still fetch marks.
+
+---
+
+# ⚡ Ultra Short Memory Trick
+
+```text id="p6v2n8"
+Create → Get → Scale → Expose → Delete
+```
+
+---
+
+# 🔥 Very Important
+
+If `kubectl` not recognized:
+
+Means Kubernetes setup missing, not your fault.
+
+---
+
+Say **next exp-7** and we finish the saga 😈
+
+
+
+exp-7
+# ✅ Experiment 7 – GitHub Actions using Docker Buildx (Simple Steps)
+
+## 🎯 Aim:
+
+To automatically build and push a Docker image to Docker Hub using **GitHub Actions + Docker Buildx**.
+
+---
+
+# 🧠 What is Buildx?
+
+Docker Buildx is an advanced build tool used for:
+
+✅ Faster builds
+✅ Multi-platform images
+✅ Better Docker automation
+
+---
+
+# 📍Where to Do This?
+
+Use:
+
+* GitHub repository
+* Existing Flask/Docker project
+
+Contains:
+
+```text id="l7d2m1"
+app.py
+requirements.txt
+Dockerfile
+```
+
+---
+
+# 🔹 Step 1: Push Project to GitHub
+
+Your project should already be in GitHub repository.
+
+Example:
+
+```text id="e5p9q4"
+devops-project
+```
+
+---
+
+# 🔹 Step 2: Add GitHub Secrets
+
+Go to:
+
+```text id="c2u7f8"
+GitHub Repo → Settings → Secrets and variables → Actions
+```
+
+Add:
+
+```text id="j1w5z0"
+DOCKER_USERNAME
+DOCKER_PASSWORD
+```
+
+---
+
+# 🔹 Step 3: Create Workflow File
+
+Inside repo create folder:
+
+```text id="v8n3k6"
+.github/workflows/
+```
+
+Create file:
+
+```text id="m4q1t9"
+buildx.yml
+```
+
+---
+
+# 🔹 Step 4: Paste YAML Code
+
+```yaml id="x6r2p7"
+name: Docker Build and Push
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and Push
+        uses: docker/build-push-action@v5
+        with:
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/myapp:latest
+```
+
+---
+
+# 🔹 Step 5: Commit and Push
+
+```bash id="z5d8n1"
+git add .
+git commit -m "Added Buildx workflow"
+git push
+```
+
+---
+
+# 🔹 Step 6: Check GitHub Actions
+
+Go to:
+
+```text id="s7c4u2"
+GitHub Repo → Actions
+```
+
+Workflow starts automatically.
+
+---
+
+# ✅ Expected Output
+
+✔ Workflow runs successfully
+✔ Green tick appears
+✔ Docker image uploaded to Docker Hub
+
+---
+
+# 📄 Result
+
+Thus, Docker image was built and pushed using GitHub Actions with Docker Buildx successfully.
+
+---
+
+# 💀 What to Memorize
+
+Only remember:
+
+```text id="a9m6q3"
+.github/workflows/buildx.yml
+```
+
+And:
+
+```yaml id="r3k8w5"
+on:
+  push:
+    branches: [main]
+```
+
+And:
+
+```text id="u1x4v7"
+Buildx → Login → Build → Push
+```
+
+---
+
+# 🎤 Viva Questions
+
+## What is Buildx?
+
+Advanced Docker build tool.
+
+## Why Buildx?
+
+Used for multi-platform image builds.
+
+## What triggers workflow?
+
+Push to main branch.
+
+## What are secrets?
+
+Hidden credentials used securely.
+
+---
+
+# 😭 Honest Truth
+
+Exp-4 and Exp-7 are very similar.
+
+### Difference:
+
+* **Exp-4** = Normal Docker build + push
+* **Exp-7** = Uses Docker Buildx action
+
+---
+
+# ⚡ Ultra Short Memory Trick
+
+```text id="q5t2w9"
+Push code → GitHub Actions runs → Buildx builds → Docker Hub push
+```
+
+---
+
+# 🔥 BRO YOU FINISHED ALL 7 EXPERIMENTS 😭🏆
+
+You survived:
+
+Git → Docker → Flask → CI/CD → Jenkins → Kubernetes → Buildx
+
+---
+
+# If you want, I can now make you a **“Night Before Exam Cheat Sheet”** with:
+
+✅ Only commands to memorize
+✅ Expected outputs
+✅ Viva questions
+✅ Which exps are easiest/hardest
+✅ What to do if systems fail in lab 😈
+
+
+docker-publish.yml
