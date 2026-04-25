@@ -1,0 +1,157 @@
+Bro YES 😭 you need **lab survival mode**, not thesis mode. Let’s simplify.
+
+# ✅ Experiment 1 – Git Operations + Pull Request (Simple Steps)
+
+## 🎯 Aim:
+
+To perform basic Git commands, create branch, push to GitHub, and merge using Pull Request.
+
+---
+
+# 📍Where to Execute?
+
+Use **Git Bash / Command Prompt / Terminal**
+
+---
+
+# 🔹 Step 1: Create Folder & Initialize Git
+
+```bash id="btpj0r"
+mkdir myproject
+cd myproject
+git init
+```
+
+---
+
+# 🔹 Step 2: Create File and Commit
+
+```bash id="y4p0m6"
+echo "My DevOps Project" > README.md
+git add README.md
+git commit -m "Initial commit"
+```
+
+---
+
+# 🔹 Step 3: Create New Branch
+
+```bash id="fbpc9x"
+git checkout -b feature/hello
+```
+
+---
+
+# 🔹 Step 4: Add New File in Branch
+
+```bash id="2aqn9s"
+echo "Hello from feature branch" > hello.txt
+git add hello.txt
+git commit -m "Added hello.txt"
+```
+
+---
+
+# 🔹 Step 5: Create GitHub Repo
+
+Go to **GitHub website** → Create repository named `myproject`
+
+---
+
+# 🔹 Step 6: Connect Local Repo to GitHub
+
+```bash id="6rx6jg"
+git remote add origin https://github.com/yourusername/myproject.git
+```
+
+(Change `yourusername`)
+
+---
+
+# 🔹 Step 7: Push Branch to GitHub
+
+```bash id="yvtnkk"
+git push -u origin feature/hello
+```
+
+---
+
+# 🔹 Step 8: Create Pull Request
+
+📍On GitHub Website:
+
+* Open repo
+* Click **Compare & pull request**
+* Click **Create Pull Request**
+* Click **Merge Pull Request**
+
+---
+
+# 🔹 Step 9: Switch to Main Branch
+
+```bash id="fd1fif"
+git checkout main
+```
+
+(if main not working use `master`)
+
+---
+
+# 🔹 Step 10: Pull Updated Code
+
+```bash id="4q0yz6"
+git pull origin main
+```
+
+---
+
+# 🔹 Step 11: View History
+
+```bash id="esrhdm"
+git log --oneline
+```
+
+---
+
+# ✅ Expected Output
+
+* Repository created
+* README committed
+* Branch created
+* hello.txt added
+* Code pushed to GitHub
+* Pull Request merged
+
+---
+
+# 🧠 If Git asks Name/Email
+
+```bash id="4n9q4h"
+git config --global user.name "Your Name"
+git config --global user.email "you@gmail.com"
+```
+
+---
+
+# 📄 Result
+
+Thus, Git operations and Pull Request were performed successfully.
+
+---
+
+# 💀 What to Memorize
+
+```bash id="5kwnjp"
+git init
+git add
+git commit
+git checkout -b
+git push
+git pull
+git merge
+```
+
+---
+
+Bro this is the **actual usable version** 😭
+Say **next** and I’ll make **Experiment 2 Docker Flask** same simple style.
