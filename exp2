@@ -1,0 +1,200 @@
+# ✅ Experiment 2 – Dockerize Flask App + Push to Docker Hub (Simple Steps)
+
+## 🎯 Aim:
+
+To containerize a Flask application using Docker and push the image to Docker Hub.
+
+---
+
+# 📍Where to Execute?
+
+Use **Command Prompt / Terminal / Git Bash**
+(Inside a new project folder)
+
+---
+
+# 🔹 Step 1: Create Folder
+
+```bash id="1axm9h"
+mkdir flask-app
+cd flask-app
+```
+
+---
+
+# 🔹 Step 2: Create Python File
+
+Create file: **app.py**
+
+Paste:
+
+```python id="z2sy93"
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello from Dockerized Flask!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+```
+
+📍Create using Notepad / VS Code inside `flask-app`
+
+---
+
+# 🔹 Step 3: Create requirements.txt
+
+Create file: **requirements.txt**
+
+```txt id="j32h2w"
+flask
+```
+
+---
+
+# 🔹 Step 4: Create Dockerfile
+
+Create file: **Dockerfile**
+(No extension)
+
+Paste:
+
+```dockerfile id="waz5ew"
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]
+```
+
+---
+
+# 🔹 Step 5: Build Docker Image
+
+```bash id="1s3tv8"
+docker build -t yourusername/flask-app .
+```
+
+(Change `yourusername`)
+
+---
+
+# 🔹 Step 6: Run Container
+
+```bash id="zbjv4m"
+docker run -p 5000:5000 yourusername/flask-app
+```
+
+---
+
+# 🔹 Step 7: Check Output
+
+📍Open Browser:
+
+```text id="3kc0js"
+http://localhost:5000
+```
+
+## Expected Output:
+
+```text id="v5jd84"
+Hello from Dockerized Flask!
+```
+
+---
+
+# 🔹 Step 8: Login Docker Hub
+
+```bash id="d78i0y"
+docker login
+```
+
+Enter Docker Hub username + password
+
+---
+
+# 🔹 Step 9: Push Image to Docker Hub
+
+```bash id="f7dqln"
+docker push yourusername/flask-app
+```
+
+---
+
+# ✅ Expected Final Output
+
+* Flask app created
+* Docker image built
+* Container runs successfully
+* Browser shows message
+* Image uploaded to Docker Hub
+
+---
+
+# 📄 Result
+
+Thus, Flask application was containerized using Docker and pushed to Docker Hub successfully.
+
+---
+
+# 💀 What to Memorize
+
+```bash id="dbjts7"
+docker build -t name .
+docker run -p 5000:5000 name
+docker login
+docker push name
+```
+
+---
+
+# 🧠 If Error Comes
+
+## Docker not recognized:
+
+Open Docker Desktop first.
+
+## Port busy:
+
+```bash id="brdb1l"
+docker run -p 5001:5000 yourusername/flask-app
+```
+
+Then open:
+
+```text id="jndck7"
+localhost:5001
+```
+
+---
+
+# 🎤 Viva Questions
+
+## What is Docker?
+
+Docker is a platform used to build and run containers.
+
+## What is Container?
+
+A lightweight package containing app + dependencies.
+
+## What is Dockerfile?
+
+A file containing instructions to build Docker image.
+
+---
+
+Bro this one is super scoreable 😭 just type commands confidently.
+
+Say **next** for **Experiment 3 – Monolithic Flask App** same easy style.
